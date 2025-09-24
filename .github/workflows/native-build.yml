@@ -1,0 +1,44 @@
+name: Native Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    name: Build ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: linux
+            artifacts: |
+              native/codesnap-ffi/target/release/libcodesnap_ffi.so
+          - os: macos-latest
+            label: macos
+            artifacts: |
+              native/codesnap-ffi/target/release/libcodesnap_ffi.dylib
+          - os: windows-latest
+            label: windows
+            artifacts: |
+              native/codesnap-ffi/target/release/codesnap_ffi.dll
+              native/codesnap-ffi/target/release/codesnap_ffi.dll.lib
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build codesnap_ffi
+        run: cargo build --release --manifest-path native/codesnap-ffi/Cargo.toml
+
+      - name: Upload native library
+        uses: actions/upload-artifact@v4
+        with:
+          name: codesnap_ffi-${{ matrix.label }}
+          path: ${{ matrix.artifacts }}
+          if-no-files-found: error
