@@ -1,0 +1,29 @@
+name: CodesnapBindings
+description: Bindings to the Rust codesnap FFI layer.
+output: lib/src/ffi/generated/codesnap_bindings.dart
+headers:
+  entry-points:
+    - native/generated/codesnap_ffi.h
+preamble: |
+  // coverage:ignore-file
+  // GENERATED CODE - DO NOT MODIFY BY HAND.
+  // ignore_for_file: type=lint, unused_field, unused_element
+structs:
+  include:
+    - CodesnapBuffer
+    - CodesnapResult
+typedefs:
+  include:
+    - Codesnap.*
+globals:
+  include:
+    - Codesnap.*
+macros:
+  include:
+    - Codesnap.*
+functions:
+  include:
+    - codesnap_generate_png
+    - codesnap_free_buffer
+    - codesnap_free_string
+    - codesnap_free_result

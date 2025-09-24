@@ -1,0 +1,7 @@
+language = "C"
+sys_includes = ["stdint.h"]
+include_guard = "CODESNAP_FFI_H"
+
+[export]
+item_types = ["functions", "globals", "constants", "typedefs", "structs"]
+include = ["CodesnapBuffer", "CodesnapResult"]
